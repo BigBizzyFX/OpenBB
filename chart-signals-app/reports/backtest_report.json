@@ -9,6 +9,1012 @@
   },
   "classes": {
     "forex": {
+      "engine": "daily",
+      "family": "rsi2_reversion",
+      "params": {
+        "th": 5,
+        "stop_atr": 2.0,
+        "max_hold": 10,
+        "long_only": false
+      },
+      "configs_tried": 14,
+      "instruments": 10,
+      "data_spans": {
+        "EURUSD": [
+          "2003-12-01",
+          "2026-12-16"
+        ],
+        "GBPUSD": [
+          "2003-12-01",
+          "2026-12-16"
+        ],
+        "USDJPY": [
+          "1996-10-30",
+          "2026-12-16"
+        ],
+        "AUDUSD": [
+          "2006-05-16",
+          "2026-12-16"
+        ],
+        "USDCAD": [
+          "2003-09-17",
+          "2026-12-16"
+        ],
+        "USDCHF": [
+          "2003-09-17",
+          "2026-12-16"
+        ],
+        "NZDUSD": [
+          "2003-12-01",
+          "2026-12-16"
+        ],
+        "EURJPY": [
+          "2003-01-23",
+          "2026-12-16"
+        ],
+        "GBPJPY": [
+          "2003-12-01",
+          "2026-12-16"
+        ],
+        "EURGBP": [
+          "1999-01-04",
+          "2026-12-16"
+        ]
+      },
+      "train": {
+        "trades": 736,
+        "win_rate": 0.6413,
+        "avg_r": 0.0397,
+        "profit_factor": 1.213,
+        "total_r": 29.19,
+        "max_drawdown_r": 13.23,
+        "t_stat": 2.04,
+        "avg_r_ci95": [
+          0.002,
+          0.077
+        ]
+      },
+      "test_out_of_sample": {
+        "trades": 645,
+        "win_rate": 0.6016,
+        "avg_r": 0.0178,
+        "profit_factor": 1.115,
+        "total_r": 11.48,
+        "max_drawdown_r": 7.69,
+        "t_stat": 0.99,
+        "avg_r_ci95": [
+          -0.017,
+          0.053
+        ]
+      },
+      "test_by_side": {
+        "short": {
+          "trades": 324,
+          "win_rate": 0.5957,
+          "avg_r": 0.0229,
+          "profit_factor": 1.16,
+          "total_r": 7.42,
+          "max_drawdown_r": 7.25,
+          "t_stat": 0.95,
+          "avg_r_ci95": [
+            -0.026,
+            0.068
+          ]
+        },
+        "long": {
+          "trades": 321,
+          "win_rate": 0.6075,
+          "avg_r": 0.0126,
+          "profit_factor": 1.076,
+          "total_r": 4.06,
+          "max_drawdown_r": 5.74,
+          "t_stat": 0.47,
+          "avg_r_ci95": [
+            -0.043,
+            0.066
+          ]
+        }
+      },
+      "test_by_instrument": {
+        "AUDUSD": {
+          "trades": 59,
+          "win_rate": 0.5932,
+          "avg_r": 0.019,
+          "profit_factor": 1.131,
+          "total_r": 1.12,
+          "max_drawdown_r": 3.23,
+          "t_stat": 0.33,
+          "avg_r_ci95": [
+            -0.101,
+            0.128
+          ]
+        },
+        "EURGBP": {
+          "trades": 61,
+          "win_rate": 0.4754,
+          "avg_r": -0.0366,
+          "profit_factor": 0.795,
+          "total_r": -2.23,
+          "max_drawdown_r": 5.08,
+          "t_stat": -0.61,
+          "avg_r_ci95": [
+            -0.153,
+            0.081
+          ]
+        },
+        "EURJPY": {
+          "trades": 67,
+          "win_rate": 0.7015,
+          "avg_r": 0.0608,
+          "profit_factor": 1.335,
+          "total_r": 4.07,
+          "max_drawdown_r": 3.29,
+          "t_stat": 0.92,
+          "avg_r_ci95": [
+            -0.078,
+            0.183
+          ]
+        },
+        "EURUSD": {
+          "trades": 58,
+          "win_rate": 0.7069,
+          "avg_r": 0.0767,
+          "profit_factor": 1.784,
+          "total_r": 4.45,
+          "max_drawdown_r": 1.3,
+          "t_stat": 1.53,
+          "avg_r_ci95": [
+            -0.021,
+            0.171
+          ]
+        },
+        "GBPJPY": {
+          "trades": 66,
+          "win_rate": 0.5606,
+          "avg_r": -0.0031,
+          "profit_factor": 0.983,
+          "total_r": -0.21,
+          "max_drawdown_r": 3.72,
+          "t_stat": -0.05,
+          "avg_r_ci95": [
+            -0.135,
+            0.121
+          ]
+        },
+        "GBPUSD": {
+          "trades": 70,
+          "win_rate": 0.5857,
+          "avg_r": -0.0118,
+          "profit_factor": 0.925,
+          "total_r": -0.83,
+          "max_drawdown_r": 4.29,
+          "t_stat": -0.23,
+          "avg_r_ci95": [
+            -0.123,
+            0.084
+          ]
+        },
+        "NZDUSD": {
+          "trades": 67,
+          "win_rate": 0.5821,
+          "avg_r": 0.0281,
+          "profit_factor": 1.207,
+          "total_r": 1.89,
+          "max_drawdown_r": 2.78,
+          "t_stat": 0.55,
+          "avg_r_ci95": [
+            -0.074,
+            0.123
+          ]
+        },
+        "USDCAD": {
+          "trades": 63,
+          "win_rate": 0.5079,
+          "avg_r": -0.0261,
+          "profit_factor": 0.859,
+          "total_r": -1.64,
+          "max_drawdown_r": 6.44,
+          "t_stat": -0.42,
+          "avg_r_ci95": [
+            -0.158,
+            0.095
+          ]
+        },
+        "USDCHF": {
+          "trades": 69,
+          "win_rate": 0.6522,
+          "avg_r": 0.04,
+          "profit_factor": 1.353,
+          "total_r": 2.76,
+          "max_drawdown_r": 1.87,
+          "t_stat": 0.88,
+          "avg_r_ci95": [
+            -0.055,
+            0.125
+          ]
+        },
+        "USDJPY": {
+          "trades": 65,
+          "win_rate": 0.6462,
+          "avg_r": 0.0324,
+          "profit_factor": 1.199,
+          "total_r": 2.1,
+          "max_drawdown_r": 4.59,
+          "t_stat": 0.52,
+          "avg_r_ci95": [
+            -0.09,
+            0.153
+          ]
+        }
+      },
+      "score_calibration_all_data": [
+        {
+          "score_range": [
+            60,
+            75
+          ],
+          "trades": 37,
+          "win_rate": 0.649,
+          "avg_r": 0.058
+        },
+        {
+          "score_range": [
+            75,
+            90
+          ],
+          "trades": 337,
+          "win_rate": 0.629,
+          "avg_r": 0.057
+        },
+        {
+          "score_range": [
+            90,
+            100
+          ],
+          "trades": 1007,
+          "win_rate": 0.62,
+          "avg_r": 0.019
+        }
+      ],
+      "verdict": "weak_evidence",
+      "raw_verdict": "weak_evidence",
+      "random_entry_control_avg_r": null,
+      "caveat": "Forex has no long-run drift; this is the fairest test in the set."
+    },
+    "index": {
+      "engine": "daily",
+      "family": "donchian_trend",
+      "params": {
+        "n": 20,
+        "x": 10,
+        "stop_atr": 2.5,
+        "trail_atr": 4.0,
+        "max_hold": 250,
+        "long_only": true
+      },
+      "configs_tried": 20,
+      "instruments": 8,
+      "data_spans": {
+        "SPX": [
+          "1928-01-10",
+          "2026-12-16"
+        ],
+        "NDX": [
+          "1985-10-01",
+          "2026-12-16"
+        ],
+        "DJI": [
+          "1992-01-02",
+          "2026-12-16"
+        ],
+        "DAX": [
+          "1987-12-30",
+          "2026-12-16"
+        ],
+        "FTSE": [
+          "1984-01-03",
+          "2026-12-16"
+        ],
+        "N225": [
+          "1965-01-05",
+          "2026-12-15"
+        ],
+        "HSI": [
+          "1986-12-31",
+          "2026-12-15"
+        ],
+        "CAC": [
+          "1990-03-01",
+          "2026-12-16"
+        ]
+      },
+      "train": {
+        "trades": 1512,
+        "win_rate": 0.4312,
+        "avg_r": 0.319,
+        "profit_factor": 1.701,
+        "total_r": 482.28,
+        "max_drawdown_r": 18.73,
+        "t_stat": 6.67,
+        "avg_r_ci95": [
+          0.225,
+          0.413
+        ]
+      },
+      "test_out_of_sample": {
+        "trades": 423,
+        "win_rate": 0.4279,
+        "avg_r": 0.1835,
+        "profit_factor": 1.473,
+        "total_r": 77.6,
+        "max_drawdown_r": 12.91,
+        "t_stat": 2.74,
+        "avg_r_ci95": [
+          0.06,
+          0.317
+        ]
+      },
+      "test_by_side": {
+        "long": {
+          "trades": 423,
+          "win_rate": 0.4279,
+          "avg_r": 0.1835,
+          "profit_factor": 1.473,
+          "total_r": 77.6,
+          "max_drawdown_r": 12.91,
+          "t_stat": 2.74,
+          "avg_r_ci95": [
+            0.06,
+            0.317
+          ]
+        }
+      },
+      "test_by_instrument": {
+        "CAC": {
+          "trades": 52,
+          "win_rate": 0.3462,
+          "avg_r": -0.0693,
+          "profit_factor": 0.843,
+          "total_r": -3.61,
+          "max_drawdown_r": 10.27,
+          "t_stat": -0.46,
+          "avg_r_ci95": [
+            -0.342,
+            0.247
+          ]
+        },
+        "DAX": {
+          "trades": 58,
+          "win_rate": 0.3621,
+          "avg_r": -0.0437,
+          "profit_factor": 0.901,
+          "total_r": -2.54,
+          "max_drawdown_r": 7.93,
+          "t_stat": -0.31,
+          "avg_r_ci95": [
+            -0.314,
+            0.247
+          ]
+        },
+        "DJI": {
+          "trades": 53,
+          "win_rate": 0.5283,
+          "avg_r": 0.4175,
+          "profit_factor": 2.426,
+          "total_r": 22.13,
+          "max_drawdown_r": 3.16,
+          "t_stat": 1.98,
+          "avg_r_ci95": [
+            0.042,
+            0.862
+          ]
+        },
+        "FTSE": {
+          "trades": 53,
+          "win_rate": 0.4717,
+          "avg_r": -0.0593,
+          "profit_factor": 0.839,
+          "total_r": -3.14,
+          "max_drawdown_r": 8.55,
+          "t_stat": -0.48,
+          "avg_r_ci95": [
+            -0.289,
+            0.206
+          ]
+        },
+        "HSI": {
+          "trades": 53,
+          "win_rate": 0.3396,
+          "avg_r": -0.0572,
+          "profit_factor": 0.888,
+          "total_r": -3.03,
+          "max_drawdown_r": 8.97,
+          "t_stat": -0.34,
+          "avg_r_ci95": [
+            -0.373,
+            0.275
+          ]
+        },
+        "N225": {
+          "trades": 51,
+          "win_rate": 0.3725,
+          "avg_r": 0.3584,
+          "profit_factor": 1.839,
+          "total_r": 18.28,
+          "max_drawdown_r": 4.86,
+          "t_stat": 1.34,
+          "avg_r_ci95": [
+            -0.12,
+            0.928
+          ]
+        },
+        "NDX": {
+          "trades": 52,
+          "win_rate": 0.4615,
+          "avg_r": 0.4437,
+          "profit_factor": 2.224,
+          "total_r": 23.07,
+          "max_drawdown_r": 3.41,
+          "t_stat": 1.99,
+          "avg_r_ci95": [
+            0.051,
+            0.915
+          ]
+        },
+        "SPX": {
+          "trades": 51,
+          "win_rate": 0.549,
+          "avg_r": 0.5186,
+          "profit_factor": 3.092,
+          "total_r": 26.45,
+          "max_drawdown_r": 2.02,
+          "t_stat": 2.71,
+          "avg_r_ci95": [
+            0.176,
+            0.923
+          ]
+        }
+      },
+      "score_calibration_all_data": [
+        {
+          "score_range": [
+            0,
+            60
+          ],
+          "trades": 452,
+          "win_rate": 0.434,
+          "avg_r": 0.329
+        },
+        {
+          "score_range": [
+            60,
+            75
+          ],
+          "trades": 142,
+          "win_rate": 0.43,
+          "avg_r": 0.29
+        },
+        {
+          "score_range": [
+            75,
+            90
+          ],
+          "trades": 1284,
+          "win_rate": 0.427,
+          "avg_r": 0.276
+        },
+        {
+          "score_range": [
+            90,
+            100
+          ],
+          "trades": 57,
+          "win_rate": 0.491,
+          "avg_r": 0.271
+        }
+      ],
+      "verdict": "weak_evidence",
+      "raw_verdict": "positive_evidence",
+      "random_entry_control_avg_r": 0.13,
+      "caveat": "Long-only results benefit from the long-run equity drift and the 2016-2026 bull market. Control: random entries with the same exits averaged +0.13R over the same period, so most of the result is market drift, not entry timing."
+    },
+    "stock": {
+      "engine": "daily",
+      "family": "donchian_trend",
+      "params": {
+        "n": 20,
+        "x": 10,
+        "stop_atr": 2.5,
+        "trail_atr": 4.0,
+        "max_hold": 250,
+        "long_only": true
+      },
+      "configs_tried": 20,
+      "instruments": 8,
+      "data_spans": {
+        "AAPL": [
+          "1980-12-12",
+          "2026-12-16"
+        ],
+        "MSFT": [
+          "1986-03-13",
+          "2026-12-16"
+        ],
+        "NVDA": [
+          "1999-01-22",
+          "2026-12-16"
+        ],
+        "AMZN": [
+          "1997-05-15",
+          "2026-12-16"
+        ],
+        "GOOGL": [
+          "2004-08-19",
+          "2026-12-16"
+        ],
+        "META": [
+          "2012-05-18",
+          "2026-12-16"
+        ],
+        "TSLA": [
+          "2010-06-29",
+          "2026-12-16"
+        ],
+        "JPM": [
+          "1980-03-17",
+          "2026-12-16"
+        ]
+      },
+      "train": {
+        "trades": 725,
+        "win_rate": 0.4579,
+        "avg_r": 0.4049,
+        "profit_factor": 2.028,
+        "total_r": 293.52,
+        "max_drawdown_r": 8.76,
+        "t_stat": 6.17,
+        "avg_r_ci95": [
+          0.28,
+          0.531
+        ]
+      },
+      "test_out_of_sample": {
+        "trades": 411,
+        "win_rate": 0.438,
+        "avg_r": 0.4402,
+        "profit_factor": 2.124,
+        "total_r": 180.92,
+        "max_drawdown_r": 7.35,
+        "t_stat": 5.15,
+        "avg_r_ci95": [
+          0.287,
+          0.614
+        ]
+      },
+      "test_by_side": {
+        "long": {
+          "trades": 411,
+          "win_rate": 0.438,
+          "avg_r": 0.4402,
+          "profit_factor": 2.124,
+          "total_r": 180.92,
+          "max_drawdown_r": 7.35,
+          "t_stat": 5.15,
+          "avg_r_ci95": [
+            0.287,
+            0.614
+          ]
+        }
+      },
+      "test_by_instrument": {
+        "AAPL": {
+          "trades": 47,
+          "win_rate": 0.5532,
+          "avg_r": 0.8112,
+          "profit_factor": 3.466,
+          "total_r": 38.13,
+          "max_drawdown_r": 2.54,
+          "t_stat": 2.93,
+          "avg_r_ci95": [
+            0.289,
+            1.382
+          ]
+        },
+        "AMZN": {
+          "trades": 56,
+          "win_rate": 0.4107,
+          "avg_r": 0.176,
+          "profit_factor": 1.398,
+          "total_r": 9.86,
+          "max_drawdown_r": 4.43,
+          "t_stat": 0.87,
+          "avg_r_ci95": [
+            -0.189,
+            0.569
+          ]
+        },
+        "GOOGL": {
+          "trades": 54,
+          "win_rate": 0.4259,
+          "avg_r": 0.2728,
+          "profit_factor": 1.595,
+          "total_r": 14.73,
+          "max_drawdown_r": 7.35,
+          "t_stat": 1.27,
+          "avg_r_ci95": [
+            -0.142,
+            0.696
+          ]
+        },
+        "JPM": {
+          "trades": 48,
+          "win_rate": 0.3958,
+          "avg_r": 0.299,
+          "profit_factor": 1.867,
+          "total_r": 14.35,
+          "max_drawdown_r": 4.73,
+          "t_stat": 1.52,
+          "avg_r_ci95": [
+            -0.06,
+            0.693
+          ]
+        },
+        "META": {
+          "trades": 55,
+          "win_rate": 0.4364,
+          "avg_r": 0.185,
+          "profit_factor": 1.441,
+          "total_r": 10.18,
+          "max_drawdown_r": 7.09,
+          "t_stat": 0.9,
+          "avg_r_ci95": [
+            -0.173,
+            0.613
+          ]
+        },
+        "MSFT": {
+          "trades": 48,
+          "win_rate": 0.375,
+          "avg_r": 0.473,
+          "profit_factor": 2.341,
+          "total_r": 22.71,
+          "max_drawdown_r": 2.32,
+          "t_stat": 1.97,
+          "avg_r_ci95": [
+            0.042,
+            0.956
+          ]
+        },
+        "NVDA": {
+          "trades": 55,
+          "win_rate": 0.4727,
+          "avg_r": 0.6046,
+          "profit_factor": 2.627,
+          "total_r": 33.25,
+          "max_drawdown_r": 5.94,
+          "t_stat": 2.34,
+          "avg_r_ci95": [
+            0.156,
+            1.124
+          ]
+        },
+        "TSLA": {
+          "trades": 48,
+          "win_rate": 0.4375,
+          "avg_r": 0.7857,
+          "profit_factor": 2.99,
+          "total_r": 37.71,
+          "max_drawdown_r": 4.43,
+          "t_stat": 2.41,
+          "avg_r_ci95": [
+            0.2,
+            1.436
+          ]
+        }
+      },
+      "score_calibration_all_data": [
+        {
+          "score_range": [
+            0,
+            60
+          ],
+          "trades": 227,
+          "win_rate": 0.471,
+          "avg_r": 0.459
+        },
+        {
+          "score_range": [
+            60,
+            75
+          ],
+          "trades": 82,
+          "win_rate": 0.354,
+          "avg_r": 0.123
+        },
+        {
+          "score_range": [
+            75,
+            90
+          ],
+          "trades": 697,
+          "win_rate": 0.442,
+          "avg_r": 0.437
+        },
+        {
+          "score_range": [
+            90,
+            100
+          ],
+          "trades": 130,
+          "win_rate": 0.523,
+          "avg_r": 0.431
+        }
+      ],
+      "verdict": "weak_evidence",
+      "raw_verdict": "positive_evidence",
+      "random_entry_control_avg_r": 0.2893,
+      "caveat": "Universe is today's largest US companies, chosen with hindsight; long-only results are inflated by survivorship bias and the 2016-2026 bull market. Control: random entries with the same exits averaged +0.29R over the same period, so most of the result is market drift, not entry timing."
+    },
+    "crypto": {
+      "params": {
+        "min_score": 65,
+        "stop_atr": 2.2,
+        "rr": 6.0,
+        "short_penalty": 0,
+        "channel": 24,
+        "max_hold": 120,
+        "trail_atr": 3.5
+      },
+      "configs_tried": 96,
+      "instruments": 9,
+      "data_spans": {
+        "BTC": [
+          "2024-12-17",
+          "2026-12-16"
+        ],
+        "ETH": [
+          "2024-12-17",
+          "2026-12-16"
+        ],
+        "SOL": [
+          "2024-12-17",
+          "2026-12-16"
+        ],
+        "BNB": [
+          "2024-12-17",
+          "2026-12-16"
+        ],
+        "XRP": [
+          "2024-12-17",
+          "2026-12-16"
+        ],
+        "ADA": [
+          "2024-12-17",
+          "2026-12-16"
+        ],
+        "DOGE": [
+          "2024-12-17",
+          "2026-12-16"
+        ],
+        "AVAX": [
+          "2024-12-17",
+          "2026-12-16"
+        ],
+        "LINK": [
+          "2024-12-17",
+          "2026-12-16"
+        ]
+      },
+      "train": {
+        "trades": 857,
+        "win_rate": 0.3477,
+        "avg_r": 0.221,
+        "profit_factor": 1.403,
+        "total_r": 189.36,
+        "max_drawdown_r": 24.91,
+        "t_stat": 3.47,
+        "avg_r_ci95": [
+          0.097,
+          0.348
+        ]
+      },
+      "test_out_of_sample": {
+        "trades": 622,
+        "win_rate": 0.3585,
+        "avg_r": 0.1017,
+        "profit_factor": 1.188,
+        "total_r": 63.24,
+        "max_drawdown_r": 14.5,
+        "t_stat": 1.59,
+        "avg_r_ci95": [
+          -0.02,
+          0.227
+        ]
+      },
+      "test_by_side": {
+        "short": {
+          "trades": 408,
+          "win_rate": 0.3578,
+          "avg_r": 0.1009,
+          "profit_factor": 1.187,
+          "total_r": 41.18,
+          "max_drawdown_r": 15.09,
+          "t_stat": 1.31,
+          "avg_r_ci95": [
+            -0.049,
+            0.268
+          ]
+        },
+        "long": {
+          "trades": 214,
+          "win_rate": 0.3598,
+          "avg_r": 0.1031,
+          "profit_factor": 1.189,
+          "total_r": 22.06,
+          "max_drawdown_r": 11.29,
+          "t_stat": 0.9,
+          "avg_r_ci95": [
+            -0.119,
+            0.336
+          ]
+        }
+      },
+      "test_by_instrument": {
+        "ADA": {
+          "trades": 68,
+          "win_rate": 0.4412,
+          "avg_r": 0.197,
+          "profit_factor": 1.422,
+          "total_r": 13.4,
+          "max_drawdown_r": 11.18,
+          "t_stat": 1.09,
+          "avg_r_ci95": [
+            -0.14,
+            0.575
+          ]
+        },
+        "AVAX": {
+          "trades": 60,
+          "win_rate": 0.4,
+          "avg_r": 0.0787,
+          "profit_factor": 1.151,
+          "total_r": 4.72,
+          "max_drawdown_r": 12.8,
+          "t_stat": 0.4,
+          "avg_r_ci95": [
+            -0.284,
+            0.485
+          ]
+        },
+        "BNB": {
+          "trades": 65,
+          "win_rate": 0.2923,
+          "avg_r": 0.0528,
+          "profit_factor": 1.083,
+          "total_r": 3.43,
+          "max_drawdown_r": 12.07,
+          "t_stat": 0.24,
+          "avg_r_ci95": [
+            -0.364,
+            0.507
+          ]
+        },
+        "BTC": {
+          "trades": 73,
+          "win_rate": 0.3014,
+          "avg_r": 0.1224,
+          "profit_factor": 1.205,
+          "total_r": 8.93,
+          "max_drawdown_r": 14.41,
+          "t_stat": 0.59,
+          "avg_r_ci95": [
+            -0.24,
+            0.551
+          ]
+        },
+        "DOGE": {
+          "trades": 70,
+          "win_rate": 0.3286,
+          "avg_r": 0.0385,
+          "profit_factor": 1.068,
+          "total_r": 2.69,
+          "max_drawdown_r": 9.95,
+          "t_stat": 0.19,
+          "avg_r_ci95": [
+            -0.33,
+            0.45
+          ]
+        },
+        "ETH": {
+          "trades": 67,
+          "win_rate": 0.3582,
+          "avg_r": 0.1335,
+          "profit_factor": 1.241,
+          "total_r": 8.94,
+          "max_drawdown_r": 6.86,
+          "t_stat": 0.69,
+          "avg_r_ci95": [
+            -0.221,
+            0.523
+          ]
+        },
+        "LINK": {
+          "trades": 64,
+          "win_rate": 0.4219,
+          "avg_r": 0.1502,
+          "profit_factor": 1.334,
+          "total_r": 9.61,
+          "max_drawdown_r": 10.96,
+          "t_stat": 0.86,
+          "avg_r_ci95": [
+            -0.183,
+            0.503
+          ]
+        },
+        "SOL": {
+          "trades": 76,
+          "win_rate": 0.3553,
+          "avg_r": -0.0448,
+          "profit_factor": 0.915,
+          "total_r": -3.4,
+          "max_drawdown_r": 11.56,
+          "t_stat": -0.29,
+          "avg_r_ci95": [
+            -0.33,
+            0.276
+          ]
+        },
+        "XRP": {
+          "trades": 79,
+          "win_rate": 0.3418,
+          "avg_r": 0.1886,
+          "profit_factor": 1.349,
+          "total_r": 14.9,
+          "max_drawdown_r": 10.84,
+          "t_stat": 0.96,
+          "avg_r_ci95": [
+            -0.181,
+            0.603
+          ]
+        }
+      },
+      "score_calibration_all_data": [
+        {
+          "score_range": [
+            65,
+            75
+          ],
+          "trades": 786,
+          "win_rate": 0.346,
+          "avg_r": 0.157
+        },
+        {
+          "score_range": [
+            75,
+            85
+          ],
+          "trades": 410,
+          "win_rate": 0.361,
+          "avg_r": 0.189
+        },
+        {
+          "score_range": [
+            85,
+            100
+          ],
+          "trades": 283,
+          "win_rate": 0.357,
+          "avg_r": 0.183
+        }
+      ],
+      "verdict": "weak_evidence",
+      "engine": "intraday",
+      "family": "crypto_breakout",
+      "caveat": "Two years of data in a single crypto cycle: treat as indicative only."
+    }
+  },
+  "intraday_strategies": {
+    "forex": {
       "params": {
         "min_score": 75,
         "stop_atr": 2.5,
@@ -981,5 +1987,6 @@
       ],
       "verdict": "weak_evidence"
     }
-  }
+  },
+  "daily_split_date": "2016-01-01"
 }

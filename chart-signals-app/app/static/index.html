@@ -19,8 +19,9 @@
     <button data-tab="lab">Chart Lab</button>
     <button data-tab="markets">Markets</button>
     <button data-tab="perf">Performance</button>
+    <button data-tab="plans" id="plansTab" hidden>Plans</button>
   </nav>
-  <div class="who"><span id="tierPill" class="pill">...</span></div>
+  <div class="who"><span id="tierPill" class="pill">...</span><button class="btn small" id="acctBtn" hidden>Sign in</button></div>
 </header>
 
 <main>
@@ -67,6 +68,7 @@
 
   <section id="tab-markets" class="tab"><div id="marketsBody"></div></section>
   <section id="tab-perf" class="tab"><div id="perfBody"></div></section>
+  <section id="tab-plans" class="tab"><div id="plansBody"></div></section>
 </main>
 
 <aside id="drawer" class="drawer glass" aria-hidden="true"></aside>
@@ -90,6 +92,19 @@
     <input id="tokenIn" type="password" placeholder="Access token"><button class="btn primary" id="tokenGo">Unlock</button>
   </div>
 </div>
+<div id="authGate" class="gate" hidden>
+  <div class="glass gate-card">
+    <button class="x" id="authClose" aria-label="Close">&times;</button>
+    <h2 id="authTitle">Sign in</h2>
+    <input id="authEmail" type="email" placeholder="Email" autocomplete="email">
+    <input id="authPw" type="password" placeholder="Password (10+ characters)" autocomplete="current-password">
+    <label class="check" id="termsRow" hidden><input type="checkbox" id="authTerms"> <span>I have read the disclaimer: this service is for informational and educational purposes only and is not financial advice. I accept the terms.</span></label>
+    <div class="err" id="authErr"></div>
+    <button class="btn primary" id="authGo">Continue</button>
+    <button class="btn ghost small" id="authSwap">Create an account instead</button>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
 <script src="/static/app.js"></script>
 </body>
 </html>

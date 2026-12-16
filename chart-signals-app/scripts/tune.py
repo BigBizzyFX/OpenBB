@@ -102,7 +102,7 @@ def main():
         tuned[cls] = {k: v for k, v in p.items() if v is not None}
         print(cls, "tried", tried, "train", m_train["avg_r"], m_train["t_stat"], "| TEST", m_test, verdict(m_test))
     PARAMS_FILE.write_text(json.dumps(tuned, indent=2))
-    out = Path(__file__).resolve().parent.parent / "reports" / "backtest_report.json"
+    out = Path(__file__).resolve().parent.parent / "reports" / "intraday_report.json"
     out.write_text(json.dumps(report, indent=2))
     print("wrote", out)
 

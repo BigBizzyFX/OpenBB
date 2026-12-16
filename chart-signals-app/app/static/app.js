@@ -38,15 +38,16 @@ function ring(sig) {
 }
 const tfs = (s) => Object.entries(s.timeframes || {}).map(([k, v]) => `<span class="tf ${v}">${esc(k)} ${v === "up" ? "&#9650;" : v === "down" ? "&#9660;" : "&#9679;"}</span>`).join("");
 const evid = (s) => `<span class="evid ${esc(s.evidence?.verdict)}" title="${esc(s.evidence?.summary || "")}">${esc(VERDICT[s.evidence?.verdict] || "")}</span>`;
-const levels = (s) => s.levels ? `<div class="lv"><div>Reference<b>${fmt(s.levels.reference_price)}</b></div><div class="inv">Invalidation<b>${fmt(s.levels.invalidation)}</b></div><div class="tg">Target 1 (${s.levels.risk_reward_t1}R)<b>${fmt(s.levels.target_1)}</b></div><div class="tg">Target 2 (${s.levels.risk_reward_t2}R)<b>${fmt(s.levels.target_2)}</b></div></div>` : "";
+const levels = (s) => { const l = s.levels; if (!l) return ""; const tg = (k, rk) => (l[k] != null ? `<div class="tg">${k === "target_1" ? "Target 1" : "Target 2"}${l[rk] ? ` (${l[rk]}R)` : ""}<b>${fmt(l[k])}</b></div>` : ""); const t1 = tg("target_1", "risk_reward_t1"), t2 = tg("target_2", "risk_reward_t2"); return `<div class="lv"><div>Reference<b>${fmt(l.reference_price)}</b></div><div class="inv">Invalidation<b>${fmt(l.invalidation)}</b></div>${t1}${t2 || (!t1 ? '<div class="tg" style="grid-column:span 2">Exit<b>Rule-based (no fixed target)</b></div>' : "")}</div>`; };
+const stateTag = (s) => (s.setup_state ? `<span class="setup-state">${s.setup_state.state === "new" ? "new today" : `since ${esc(s.setup_state.since)} (${s.setup_state.sessions}d)`}</span>` : "");
 
 function card(s, i) {
   const top = s.reasons?.[0]?.text || "";
   return `<article class="glass card ${s.bias}" data-sym="${esc(s.symbol)}" style="animation-delay:${Math.min(i, 24) * 35}ms">
   <div class="row"><div><div class="sym">${esc(s.symbol)}${s.synthetic ? '<span class="badge-demo">demo data</span>' : ""}</div><div class="nm">${esc(s.name)} &middot; ${esc(CLASS_NAMES[s.asset_class])}</div></div>${ring(s)}</div>
-  <div class="row" style="align-items:center;margin-top:8px"><span class="tag ${s.bias}">${esc(s.label)}</span><span class="price">Price <b>${fmt(s.price)}</b></span></div>
+  <div class="row" style="align-items:center;margin-top:8px"><span><span class="tag ${s.bias}">${esc(s.label)}</span>${stateTag(s)}</span><span class="price">Price <b>${fmt(s.price)}</b></span></div>
   ${spark(s.spark, s)}
-  <div class="tfs">${tfs(s)}<span class="tf">${esc(s.strategy.title)}</span></div>
+  <div class="tfs">${tfs(s)}<span class="tf">${esc(s.strategy.title)}${s.strategy.timeframe ? " &middot; " + esc(s.strategy.timeframe) : ""}</span></div>
   ${levels(s)}
   <p class="why">${esc(top)}</p>
   ${evid(s)}
@@ -131,7 +132,7 @@ async function loadMarkets() {
   const by = {}; d.instruments.forEach((i) => (by[i.asset_class] ||= []).push(i));
   $("#marketsBody").innerHTML = `<h2>Market coverage</h2><p class="muted">Each asset class has its own strategy because the markets behave differently. Evidence badges come from the out-of-sample backtest.</p><div class="cls-grid">${d.asset_classes.map((c) => {
     const st = d.strategies[c];
-    return `<div class="glass cls ${st.included ? "" : "locked"}"><h3>${CLASS_NAMES[c]} <span class="muted small">${by[c].length} markets${st.included ? "" : " &middot; not in your plan"}</span></h3><div class="tag neutral" style="display:inline-block">${esc(st.title)}</div><p class="muted small">${esc(st.description)}</p><span class="evid ${st.evidence.verdict}">${esc(st.evidence.label)}</span><div class="sy">${by[c].map((i) => `<span title="${esc(i.name)}">${esc(i.symbol)}</span>`).join("")}</div></div>`;
+    return `<div class="glass cls ${st.included ? "" : "locked"}"><h3>${CLASS_NAMES[c]} <span class="muted small">${by[c].length} markets${st.included ? "" : " &middot; not in your plan"}</span></h3><div class="tag neutral" style="display:inline-block">${esc(st.title)} &middot; ${esc((st.timeframe || "1h").toUpperCase())}</div><p class="muted small">${esc(st.description)}</p><span class="evid ${st.evidence.verdict}">${esc(st.evidence.label)}</span><div class="sy">${by[c].map((i) => `<span title="${esc(i.name)}">${esc(i.symbol)}</span>`).join("")}</div></div>`;
   }).join("")}</div>`;
 }
 
@@ -146,13 +147,45 @@ async function loadPerf() {
   ${rows.map(([c, v]) => { const t = v.test_out_of_sample, tr = v.train; const cell = (m) => `<td>${m.trades}</td><td>${(m.win_rate * 100).toFixed(0)}%</td><td class="${m.avg_r >= 0 ? "pos" : "neg"}">${m.avg_r >= 0 ? "+" : ""}${m.avg_r}</td><td>${m.profit_factor ?? "-"}</td><td>${m.max_drawdown_r}R</td>`;
     return `<div class="glass perf-card"><div class="row"><h3 style="margin:0">${CLASS_NAMES[c]}</h3><span class="evid ${v.verdict}">${esc(VERDICT[v.verdict])}</span></div>
     <table><tr><th></th><th>Trades</th><th>Win rate</th><th>Avg R</th><th>Profit factor</th><th>Max drawdown</th></tr><tr><td>Train (selection)</td>${cell(tr)}</tr><tr><td><b>Out-of-sample</b></td>${cell(t)}</tr></table>
-    ${ciBar(t)}<p class="muted small">${v.instruments} markets &middot; ${v.configs_tried} parameter sets tried &middot; params ${esc(JSON.stringify(v.params))}</p>
+    ${ciBar(t)}${v.caveat ? `<div class="cav">${esc(v.caveat)}</div>` : ""}<p class="muted small">${v.engine === "daily" ? "Daily strategy, test period starts " + esc(r.daily_split_date || "") + ". " : "Hourly strategy. "}${v.instruments} markets &middot; ${v.configs_tried} parameter sets tried &middot; params ${esc(JSON.stringify(v.params))}</p>
     ${v.score_calibration_all_data ? `<details><summary>Does a higher score mean better outcomes? (all data)</summary><table><tr><th>Score range</th><th>Trades</th><th>Win rate</th><th>Avg R</th></tr>${v.score_calibration_all_data.map((b) => `<tr><td>${b.score_range.join("-")}</td><td>${b.trades}</td><td>${(b.win_rate * 100).toFixed(0)}%</td><td>${b.avg_r}</td></tr>`).join("")}</table></details>` : ""}</div>`; }).join("")}
   <div class="disc">${esc(d.disclaimer)}</div>`;
 }
 
 /* ---------- wiring ---------- */
-function setTab(t) { $$("#tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === t)); $$(".tab").forEach((s) => s.classList.toggle("active", s.id === "tab-" + t)); if (t === "markets") loadMarkets(); if (t === "perf") loadPerf(); }
+/* ---------- accounts & plans (public mode only) ---------- */
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; setTimeout(() => (t.hidden = true), 4000); }
+let authMode = "login";
+function openAuth(mode = "login") {
+  authMode = mode; $("#authTitle").textContent = mode === "login" ? "Sign in" : "Create account"; $("#termsRow").hidden = mode === "login";
+  $("#authSwap").textContent = mode === "login" ? "Create an account instead" : "I already have an account"; $("#authErr").textContent = ""; $("#authGate").hidden = false;
+}
+async function submitAuth() {
+  try {
+    await api(`/api/auth/${authMode === "login" ? "login" : "signup"}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: $("#authEmail").value, password: $("#authPw").value, accept_terms: $("#authTerms").checked }) });
+    $("#authGate").hidden = true; await boot(); if ($("#tab-plans").classList.contains("active")) loadPlans();
+  } catch (e) { $("#authErr").textContent = e.message; }
+}
+function renderAccount() {
+  const m = state.me; const pub = m.mode === "public";
+  $("#plansTab").hidden = !pub; $("#acctBtn").hidden = !pub;
+  if (pub) $("#acctBtn").textContent = m.authenticated ? "Account" : "Sign in";
+}
+async function loadPlans() {
+  const [d, me] = [await api("/api/billing/plans"), state.me];
+  $("#plansBody").innerHTML = `<h2>Plans</h2><p class="muted">Every plan shows the same non-advisory market-condition information. Plans differ only in coverage and detail. ${d.enabled ? "" : "Billing is not enabled on this instance."}</p>
+  <div class="plan-grid">${d.plans.map((p) => `<div class="glass plan ${me.tier === p.tier ? "current" : ""}"><h3 style="margin:0">${esc(p.name)}</h3><div class="pr">${esc(p.price)}</div><p class="muted small">${esc(p.blurb)}</p><ul>${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>${me.tier === p.tier ? '<span class="pill">Current plan</span>' : p.purchasable ? `<button class="btn primary" data-plan="${p.tier}" ${d.enabled ? "" : "disabled"}>Choose ${esc(p.name)}</button>` : ""}</div>`).join("")}</div>
+  <div class="disc">${esc(me.disclaimer)}</div>`;
+  $$("[data-plan]").forEach((b) => (b.onclick = async () => { if (!me.authenticated) return openAuth("signup"); try { const r = await api("/api/billing/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tier: b.dataset.plan }) }); location.href = r.url; } catch (e) { toast(e.message); } }));
+}
+async function accountMenu() {
+  if (!state.me.authenticated) return openAuth("login");
+  const act = confirm(`Signed in as ${state.me.email}.\n\nOK = manage billing, Cancel = sign out`);
+  if (act) { try { const r = await api("/api/billing/portal", { method: "POST" }); location.href = r.url; } catch (e) { toast(e.message); } }
+  else { await api("/api/auth/logout", { method: "POST" }); await boot(); }
+}
+
+function setTab(t) { $$("#tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === t)); $$(".tab").forEach((s) => s.classList.toggle("active", s.id === "tab-" + t)); if (t === "markets") loadMarkets(); if (t === "perf") loadPerf(); if (t === "plans") loadPlans(); }
 
 async function init() {
   if (!localStorage.getItem("sl_ack")) $("#gate").hidden = false;
@@ -172,6 +205,9 @@ async function init() {
   document.addEventListener("paste", (e) => { const f = [...(e.clipboardData?.files || [])].find((x) => x.type.startsWith("image/")); if (f) { setTab("lab"); setFile(f); } });
   $("#analyze").onclick = analyze;
   $$("[data-sample]").forEach((b) => (b.onclick = async () => { const r = await fetch("/static/samples/" + b.dataset.sample); setFile(new File([await r.blob()], b.dataset.sample, { type: "image/png" })); }));
+  $("#acctBtn").onclick = accountMenu; $("#authGo").onclick = submitAuth; $("#authClose").onclick = () => ($("#authGate").hidden = true);
+  $("#authSwap").onclick = () => openAuth(authMode === "login" ? "signup" : "login");
+  if (location.search.includes("checkout=success")) { toast("Thanks! Your plan will update in a moment."); history.replaceState({}, "", "/"); }
   renderChips();
   boot();
 }
@@ -179,6 +215,7 @@ async function boot() {
   try {
     state.me = await api("/api/me");
     $("#tierPill").textContent = state.me.mode === "private" ? "PRIVATE" : state.me.tier.toUpperCase();
+    renderAccount();
     $("#cards").innerHTML = '<div class="skeleton"></div>'.repeat(6);
     await loadSignals();
   } catch (e) { if (e.message !== "auth") $("#feedNote").textContent = e.message; }

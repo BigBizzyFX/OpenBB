@@ -11,7 +11,7 @@ from ..config import get_settings
 from ..markets import Instrument
 from .mt5_bridge import MT5BridgeProvider
 from .synthetic import SyntheticProvider
-from .yahoo import YahooProvider
+from .yahoo import YahooProvider, daily_history
 
 log = logging.getLogger(__name__)
 
@@ -62,3 +62,43 @@ class MarketData:
                         self._mem[key] = (now, df, "yahoo-cached")
                     return df, "yahoo-cached"
         raise RuntimeError(f"no data for {key}")
+
+    def get_daily(self, inst: Instrument, hourly: pd.DataFrame | None = None) -> tuple[pd.DataFrame, str]:
+        """Long daily history (Yahoo, cached). Falls back to resampling hourly data."""
+        key = f"daily:{inst.symbol}"
+        now = time.time()
+        with self._lock:
+            hit = self._mem.get(key)
+        if hit and now - hit[0] < self.s.cache_ttl_seconds:
+            return hit[1], hit[2]
+        d = self.s.cache_dir / "daily"
+        d.mkdir(parents=True, exist_ok=True)
+        csv = d / f"{inst.symbol}_1d.csv"
+
+        def read():
+            df = pd.read_csv(csv, index_col=0, parse_dates=True)
+            df.index = pd.DatetimeIndex(df.index).tz_convert("UTC")
+            return df
+
+        try:
+            if self.s.data_source in ("auto", "yahoo") and not (csv.exists() and now - csv.stat().st_mtime < self.s.cache_ttl_seconds):
+                df = daily_history(inst.yahoo)
+                df.to_csv(csv)
+                src = "yahoo"
+            elif csv.exists() and self.s.data_source in ("auto", "yahoo"):
+                df, src = read(), "yahoo"
+            else:
+                raise RuntimeError("daily history unavailable from provider")
+        except Exception as exc:
+            log.warning("daily history for %s failed (%s); resampling hourly", inst.symbol, exc)
+            if csv.exists():
+                df, src = read(), "yahoo-cached"
+            else:
+                if hourly is None:
+                    hourly, _ = self.get(inst)
+                from ..features import resample_ohlcv
+
+                df, src = resample_ohlcv(hourly, "1D"), "resampled-hourly"
+        with self._lock:
+            self._mem[key] = (now, df, src)
+        return df, src

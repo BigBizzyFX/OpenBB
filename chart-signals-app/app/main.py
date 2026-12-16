@@ -14,8 +14,9 @@ from .access import User, UserDep, check_quota, require_class
 from .config import get_settings
 from .engine import analyze_series, band
 from .markets import ASSET_CLASSES, BY_SYMBOL, catalogue
+from .routes_account import router as account_router
 from .scanner import Scanner
-from .strategies.registry import build_strategy, load_params
+from .strategies.registry import build_primary, load_params, load_daily_params
 from .vision.chart_reader import annotate, load_image, read_chart
 
 STATIC = Path(__file__).parent / "static"
@@ -24,8 +25,16 @@ scanner = Scanner()
 MAX_UPLOAD = 12 * 1024 * 1024
 
 
+app.include_router(account_router)
+
+
 @app.on_event("startup")
 def _startup():
+    if get_settings().app_mode == "public":
+        from . import access, auth
+
+        access.directory = auth.SqliteDirectory()
+        access.usage = auth.SqliteUsage()
     if get_settings().scan_on_startup:
         scanner.start_background()
 
@@ -50,10 +59,19 @@ def health():
     return {"ok": True, "mode": get_settings().app_mode, "disclaimer": disclaimer.SHORT}
 
 
+def _email(user: User):
+    if get_settings().app_mode != "public" or user.id.startswith("anon:"):
+        return None
+    from .db import get_db
+
+    u = get_db().user(user.id)
+    return u["email"] if u else None
+
+
 @app.get("/api/me")
 def me(user: User = UserDep):
     e = user.ent
-    return {"id": user.id, "tier": user.tier.value, "mode": get_settings().app_mode,
+    return {"id": user.id, "tier": user.tier.value, "mode": get_settings().app_mode, "authenticated": not user.id.startswith("anon:"), "email": _email(user),
             "entitlements": {"asset_classes": list(e.asset_classes), "max_symbols_per_class": e.max_symbols_per_class,
                              "chart_uploads_per_day": e.chart_uploads_per_day, "full_reasoning": e.full_reasoning},
             "disclaimer": disclaimer.LONG}
@@ -64,8 +82,9 @@ def markets(user: User = UserDep):
     strategies = {}
     params = load_params()
     for ac in ASSET_CLASSES:
-        st = build_strategy(ac)
-        strategies[ac] = {"title": st.title, "description": st.description, "params": params[ac], "evidence": evidence.for_class(ac),
+        st = build_primary(ac)
+        strategies[ac] = {"title": st.title, "description": st.description, "timeframe": getattr(st, "timeframe", "1h"),
+                          "params": load_daily_params().get(ac, params[ac]), "evidence": evidence.for_class(ac),
                           "included": ac in user.ent.asset_classes}
     return {"instruments": catalogue(), "strategies": strategies, "asset_classes": ASSET_CLASSES}
 

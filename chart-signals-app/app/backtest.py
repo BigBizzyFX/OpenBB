@@ -113,3 +113,43 @@ def run(f: pd.DataFrame, strategy: Strategy, asset_class: str, start_frac: float
     sc = strategy.score(f)
     n = len(f)
     return simulate(f, sc.long_score, sc.short_score, strategy.params, COST_BPS[asset_class], int(n * start_frac), int(n * end_frac) - 1)
+
+
+def simulate_rules(f: pd.DataFrame, enter_long, enter_short, exit_long, exit_short, params: dict, cost_bps: float, start: int = 0, end: int | None = None) -> pd.DataFrame:
+    """Rule-based variant of `simulate`: entries/exits are boolean arrays evaluated at bar closes.
+    Entry fills at the next open; initial stop is `stop_atr` ATR (gap-aware, checked before the rule exit);
+    rule exits fill at the close; `max_hold` bars at most. R is measured against the initial risk."""
+    n = len(f)
+    end = n - 1 if end is None else min(end, n - 1)
+    o, h, l, c = (f[k].to_numpy() for k in ("open", "high", "low", "close"))
+    atr = f["atr"].to_numpy()
+    stop_atr, hold = params["stop_atr"], int(params.get("max_hold", 20))
+    trail = params.get("trail_atr")
+    rows = []
+    i = max(start, 1)
+    while i < end:
+        s = 1 if enter_long[i] else -1 if enter_short[i] else 0
+        if s == 0 or not np.isfinite(atr[i]) or atr[i] <= 0:
+            i += 1
+            continue
+        entry = o[i + 1]
+        risk = stop_atr * atr[i]
+        sl = entry - s * risk
+        stop, extreme = sl, entry
+        horizon = min(i + hold, end)
+        exit_px, exit_j, reason = c[horizon], horizon, ("open" if i + hold > end else "time")
+        for j in range(i + 1, horizon + 1):
+            if trail:
+                stop = max(stop, extreme - trail * atr[i]) if s > 0 else min(stop, extreme + trail * atr[i])
+            if (s > 0 and l[j] <= stop) or (s < 0 and h[j] >= stop):
+                px = stop if j == i + 1 else (min(stop, o[j]) if s > 0 else max(stop, o[j]))
+                exit_px, exit_j, reason = px, j, "stop"
+                break
+            extreme = max(extreme, h[j]) if s > 0 else min(extreme, l[j])
+            if (s > 0 and exit_long[j]) or (s < 0 and exit_short[j]):
+                exit_px, exit_j, reason = c[j], j, "rule"
+                break
+        r = s * (exit_px - entry) / risk - cost_bps / 1e4 * entry / risk
+        rows.append((f.index[i], s, 100.0, float(r), exit_j - i, reason))
+        i = exit_j + 1
+    return pd.DataFrame(rows, columns=["time", "side", "score", "r", "bars", "reason"])

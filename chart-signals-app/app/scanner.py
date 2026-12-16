@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from .data.service import MarketData
 from .engine import analyze_instrument
 from .markets import INSTRUMENTS, Instrument
+from .strategies.registry import is_daily
 
 log = logging.getLogger(__name__)
 
@@ -24,7 +25,8 @@ class Scanner:
 
     def scan_one(self, inst: Instrument) -> dict:
         df, src = self.data.get(inst)
-        out = analyze_instrument(inst, df, src)
+        daily, dsrc = (self.data.get_daily(inst, df) if is_daily(inst.asset_class) else (None, None))
+        out = analyze_instrument(inst, df, src, daily, dsrc)
         with self._lock:
             self.results[inst.symbol] = out
             self.errors.pop(inst.symbol, None)

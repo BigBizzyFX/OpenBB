@@ -24,8 +24,12 @@ def report() -> dict:
     return {"classes": {}}
 
 
-def for_class(asset_class: str) -> dict:
-    c = report().get("classes", {}).get(asset_class)
+def for_class(asset_class: str, intraday: bool = False) -> dict:
+    """Evidence for the live strategy, or (intraday=True) for the hourly multi-factor strategy that
+    chart photos use."""
+    rep = report()
+    pool = rep.get("intraday_strategies") if intraday and rep.get("intraday_strategies") else rep.get("classes", {})
+    c = pool.get(asset_class)
     if not c:
         return {"verdict": "unknown", "label": LABELS["unknown"][0], "confidence_cap": LABELS["unknown"][1]}
     t = c["test_out_of_sample"]
@@ -39,9 +43,12 @@ def for_class(asset_class: str) -> dict:
         "oos_avg_r": t.get("avg_r"),
         "oos_profit_factor": t.get("profit_factor"),
         "oos_avg_r_ci95": t.get("avg_r_ci95"),
+        "engine": c.get("engine", "intraday"),
+        "caveat": c.get("caveat"),
         "summary": (
             f"Out-of-sample backtest ({t.get('trades')} hypothetical trades, costs included): average {t.get('avg_r'):+.2f}R per trade, "
             f"win rate {t.get('win_rate', 0) * 100:.0f}%, 95% interval {t['avg_r_ci95'][0]:+.2f}R to {t['avg_r_ci95'][1]:+.2f}R. "
             "Historical and hypothetical; not a prediction."
+            + (f" {c['caveat']}" if c.get("caveat") else "")
         ) if t.get("trades") else "No backtest available.",
     }
