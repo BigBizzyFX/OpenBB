@@ -1,0 +1,31 @@
+260 jobs, 3528 trades, 49s
+OVERALL
+  all                n=3528  win=  25%  avgR= 0.060  PF=1.1    totR=  210.2  maxDD=-101.6  tp1= 46%
+BY MODE
+  day                n=524   win=  24%  avgR= 0.076  PF=1.12   totR=   39.8  maxDD= -43.8  tp1= 46%
+  intraday           n=1617  win=  25%  avgR=-0.002  PF=1.0    totR=   -3.6  maxDD= -71.6  tp1= 46%
+  leap               n=240   win=  32%  avgR= 0.308  PF=1.58   totR=   73.8  maxDD= -18.0  tp1= 42%
+  scalp              n=950   win=  23%  avgR= 0.060  PF=1.09   totR=   57.0  maxDD= -82.8  tp1= 46%
+  swing              n=197   win=  28%  avgR= 0.219  PF=1.39   totR=   43.1  maxDD= -21.6  tp1= 45%
+BY CATEGORY
+  crypto             n=1335  win=  26%  avgR= 0.133  PF=1.25   totR=  177.8  maxDD= -31.4  tp1= 47%
+  energy             n=277   win=  27%  avgR= 0.046  PF=1.08   totR=   12.7  maxDD= -24.4  tp1= 47%
+  forex              n=249   win=  26%  avgR=-0.014  PF=0.98   totR=   -3.4  maxDD= -23.2  tp1= 49%
+  indices            n=727   win=  23%  avgR= 0.033  PF=1.05   totR=   24.0  maxDD= -77.5  tp1= 45%
+  metals             n=285   win=  26%  avgR= 0.200  PF=1.37   totR=   57.1  maxDD= -19.6  tp1= 46%
+  stocks             n=655   win=  23%  avgR=-0.088  PF=0.88   totR=  -57.9  maxDD=-101.6  tp1= 43%
+BY STRATEGY
+  pullback           n=2417  win=  25%  avgR= 0.039  PF=1.06   totR=   93.2  maxDD= -78.6  tp1= 45%
+  range_fade         n=1     win=   0%  avgR=-1.040  PF=0.0    totR=   -1.0  maxDD=   0.0  tp1=  0%
+  round_number       n=780   win=  26%  avgR= 0.119  PF=1.2    totR=   92.5  maxDD= -68.3  tp1= 47%
+  sweep              n=330   win=  26%  avgR= 0.077  PF=1.13   totR=   25.5  maxDD= -26.0  tp1= 50%
+BY SCORE
+  64-69              n=1970  win=  25%  avgR= 0.058  PF=1.09   totR=  114.2  maxDD= -81.9  tp1= 46%
+  70-74              n=1285  win=  25%  avgR= 0.049  PF=1.08   totR=   63.1  maxDD= -61.9  tp1= 46%
+  75-84              n=271   win=  26%  avgR= 0.110  PF=1.18   totR=   29.7  maxDD= -23.2  tp1= 48%
+  85+                n=2     win=  50%  avgR= 1.562  PF=79.61  totR=    3.1  maxDD=   0.0  tp1=100%
+BY COUNTER TREND
+  with-bias          n=3528  win=  25%  avgR= 0.060  PF=1.1    totR=  210.2  maxDD=-101.6  tp1= 46%
+BY DIRECTION
+  BUY                n=1658  win=  24%  avgR=-0.022  PF=0.97   totR=  -36.5  maxDD=-117.2  tp1= 44%
+  SELL               n=1870  win=  26%  avgR= 0.132  PF=1.22   totR=  246.7  maxDD= -68.9  tp1= 48%
