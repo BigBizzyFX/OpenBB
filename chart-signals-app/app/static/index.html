@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Lab | Market condition signals</title>
+<meta name="description" content="Educational multi-timeframe market analysis. Not financial advice.">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="bg"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="gridlines"></span></div>
+
+<div class="disc-bar" role="note"><b>Informational &amp; educational only.</b> Not financial advice. Nothing here is a recommendation to buy, sell or hold anything.</div>
+
+<header class="top glass">
+  <div class="brand"><span class="logo">&#9670;</span><div><h1>SIGNAL LAB</h1><small>multi-timeframe market conditions</small></div></div>
+  <nav id="tabs">
+    <button data-tab="signals" class="active">Signals</button>
+    <button data-tab="lab">Chart Lab</button>
+    <button data-tab="markets">Markets</button>
+    <button data-tab="perf">Performance</button>
+    <button data-tab="plans" id="plansTab" hidden>Plans</button>
+  </nav>
+  <div class="who"><span id="tierPill" class="pill">...</span><button class="btn small" id="acctBtn" hidden>Sign in</button></div>
+</header>
+
+<main>
+  <section id="tab-signals" class="tab active">
+    <div class="stats" id="stats"></div>
+    <div class="toolbar">
+      <div class="chips" id="classChips"></div>
+      <div class="chips" id="biasChips"></div>
+      <button class="btn ghost" id="rescan">&#x21bb; Rescan</button>
+    </div>
+    <div id="feedNote" class="note"></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="tab-lab" class="tab">
+    <div class="lab">
+      <div class="glass lab-input">
+        <h2>Chart Lab</h2>
+        <p class="muted">Upload a screenshot or photo of any candlestick or line chart. The reader recovers the candles, calibrates the price axis with OCR, then runs the same indicator engine used on live data.</p>
+        <label id="drop" class="drop" tabindex="0">
+          <input type="file" id="file" accept="image/*" hidden>
+          <div class="drop-inner"><div class="drop-icon">&#8679;</div><b>Drop a chart image</b><span>or click, or paste from clipboard</span></div>
+          <img id="preview" alt="" hidden>
+        </label>
+        <div class="grid2">
+          <label>Market type<select id="acSel"><option value="auto">Auto-detect</option><option value="forex">Forex</option><option value="index">Indices</option><option value="stock">Stocks</option><option value="crypto">Crypto</option></select></label>
+          <label>Symbol (optional)<input id="symIn" placeholder="e.g. BTC, EURUSD"></label>
+        </div>
+        <details><summary>Calibration hints (optional)</summary>
+          <p class="muted small">If the price axis is hard to read, enter the price of the highest high and lowest low visible on the chart.</p>
+          <div class="grid2"><label>Highest price<input id="phi" type="number" step="any"></label><label>Lowest price<input id="plo" type="number" step="any"></label></div>
+        </details>
+        <button class="btn primary" id="analyze" disabled>Analyze chart</button>
+        <div class="samples"><span class="muted small">Try a sample:</span>
+          <button class="btn ghost small" data-sample="btc_dark.png">BTC dark</button>
+          <button class="btn ghost small" data-sample="eurusd_light.png">EURUSD light</button>
+          <button class="btn ghost small" data-sample="spx_line.png">Index line</button>
+        </div>
+        <div id="labErr" class="err"></div>
+      </div>
+      <div class="lab-result" id="labResult"><div class="glass empty"><div class="pulse"></div><p>Results appear here.</p></div></div>
+    </div>
+  </section>
+
+  <section id="tab-markets" class="tab"><div id="marketsBody"></div></section>
+  <section id="tab-perf" class="tab"><div id="perfBody"></div></section>
+  <section id="tab-plans" class="tab"><div id="plansBody"></div></section>
+</main>
+
+<aside id="drawer" class="drawer glass" aria-hidden="true"></aside>
+<div id="scrim" class="scrim"></div>
+
+<footer class="foot glass">
+  <b>Legal disclaimer.</b> <span id="longDisc">For informational and educational purposes only. Not financial advice.</span>
+</footer>
+
+<div id="gate" class="gate" hidden>
+  <div class="glass gate-card">
+    <h2>Before you continue</h2>
+    <p>Signal Lab describes chart conditions using automated indicators. It is <b>for informational and educational purposes only and is not financial advice</b>. It does not tell you what to buy, sell or hold. Trading, especially leveraged forex, CFDs and crypto, can lose more than you deposit. Backtested results are hypothetical and do not predict future results.</p>
+    <button class="btn primary" id="ack">I understand</button>
+  </div>
+</div>
+
+<div id="tokenGate" class="gate" hidden>
+  <div class="glass gate-card">
+    <h2>Private access</h2><p class="muted">Enter the access token for this instance.</p>
+    <input id="tokenIn" type="password" placeholder="Access token"><button class="btn primary" id="tokenGo">Unlock</button>
+  </div>
+</div>
+<div id="authGate" class="gate" hidden>
+  <div class="glass gate-card">
+    <button class="x" id="authClose" aria-label="Close">&times;</button>
+    <h2 id="authTitle">Sign in</h2>
+    <input id="authEmail" type="email" placeholder="Email" autocomplete="email">
+    <input id="authPw" type="password" placeholder="Password (10+ characters)" autocomplete="current-password">
+    <label class="check" id="termsRow" hidden><input type="checkbox" id="authTerms"> <span>I have read the disclaimer: this service is for informational and educational purposes only and is not financial advice. I accept the terms.</span></label>
+    <div class="err" id="authErr"></div>
+    <button class="btn primary" id="authGo">Continue</button>
+    <button class="btn ghost small" id="authSwap">Create an account instead</button>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

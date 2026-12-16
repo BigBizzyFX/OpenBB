@@ -1,0 +1,37 @@
+{
+  "forex": {
+    "min_score": 75,
+    "stop_atr": 2.5,
+    "rr": 3.0,
+    "short_penalty": 0,
+    "min_room_r": 1.0,
+    "max_hold": 120
+  },
+  "index": {
+    "min_score": 65,
+    "stop_atr": 1.5,
+    "rr": 6.0,
+    "short_penalty": 100,
+    "min_room_r": 1.0,
+    "max_hold": 120,
+    "trail_atr": 3.5
+  },
+  "stock": {
+    "min_score": 65,
+    "stop_atr": 2.5,
+    "rr": 6.0,
+    "short_penalty": 100,
+    "min_room_r": 1.0,
+    "max_hold": 48,
+    "trail_atr": 3.5
+  },
+  "crypto": {
+    "min_score": 65,
+    "stop_atr": 2.2,
+    "rr": 6.0,
+    "short_penalty": 0,
+    "channel": 24,
+    "max_hold": 120,
+    "trail_atr": 3.5
+  }
+}

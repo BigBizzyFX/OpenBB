@@ -1,0 +1,27 @@
+{
+  "forex": {
+    "family": "rsi2_reversion",
+    "th": 5,
+    "stop_atr": 2.0,
+    "max_hold": 10,
+    "long_only": false
+  },
+  "index": {
+    "family": "donchian_trend",
+    "n": 20,
+    "x": 10,
+    "stop_atr": 2.5,
+    "trail_atr": 4.0,
+    "max_hold": 250,
+    "long_only": true
+  },
+  "stock": {
+    "family": "donchian_trend",
+    "n": 20,
+    "x": 10,
+    "stop_atr": 2.5,
+    "trail_atr": 4.0,
+    "max_hold": 250,
+    "long_only": true
+  }
+}
